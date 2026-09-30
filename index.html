@@ -1,341 +1,92 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>7Heaven Business - حلول الشبكات والاتصالات الفضائية</title>
-    <!-- FontAwesome Icons & Cairo Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary-color: #0d6efd;
-            --secondary-color: #0f172a;
-            --accent-color: #38bdf8;
-            --whatsapp-color: #25d366;
-            --bg-light: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --border-radius: 12px;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; }
-
-        /* Header */
-        header {
-            background: rgba(15, 23, 42, 0.98);
-            color: #fff;
-            padding: 1rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-        }
-
-        .logo { font-size: 1.4rem; font-weight: 800; color: var(--accent-color); display: flex; align-items: center; gap: 10px; }
-
-        .lang-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid var(--accent-color);
-            color: #fff;
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.3s;
-        }
-        .lang-btn:hover { background: var(--accent-color); color: var(--secondary-color); }
-
-        /* Hero */
-        .hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white;
-            padding: 4rem 1.5rem;
-            text-align: center;
-        }
-
-        .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem; }
-        .hero p { font-size: 1.1rem; color: #94a3b8; max-width: 700px; margin: 0 auto 2rem; }
-
-        .btn-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--whatsapp-color);
-            color: white;
-            padding: 0.85rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1rem;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
-            transition: transform 0.2s;
-        }
-
-        .btn-cta:hover { transform: translateY(-3px); }
-
-        /* Container & Grid */
-        .container { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem; }
-        .section-title { text-align: center; margin-bottom: 2.5rem; }
-        .section-title h2 { font-size: 2rem; color: var(--secondary-color); font-weight: 800; margin-bottom: 0.5rem; }
-        .section-title p { color: var(--text-muted); font-size: 1rem; }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .product-card {
-            background: var(--card-bg);
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border: 1px solid #e2e8f0;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 1.5rem;
-        }
-
-        .product-img {
-            width: 100%;
-            height: 200px;
-            object-fit: contain;
-            background-color: #f8fafc;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-        }
-
-        .product-tag {
-            align-self: flex-start;
-            background: #e0f2fe;
-            color: #0284c7;
-            padding: 0.2rem 0.6rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .product-title { font-size: 1.2rem; font-weight: 700; color: var(--secondary-color); margin-bottom: 0.5rem; }
-        .product-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-
-        .btn-order {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            background-color: var(--whatsapp-color);
-            color: white;
-            padding: 0.75rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: opacity 0.2s;
-        }
-
-        .btn-order:hover { opacity: 0.9; }
-
-        /* Footer */
-        footer {
-            background-color: #0f172a;
-            color: #ffffff;
-            padding: 3rem 1.5rem;
-            text-align: center;
-            margin-top: 4rem;
-            border-top: 1px solid #1e293b;
-        }
-
-        .social-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 1.5rem 0;
-        }
-
-        .social-btn {
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: transform 0.2s;
-        }
-
-        .social-btn:hover { transform: translateY(-2px); }
-
-        .btn-wa { background-color: #25D366; }
-        .btn-tt { background-color: #000000; border: 1px solid #334155; }
-        .btn-yt { background-color: #FF0000; }
-        .btn-fb { background-color: #1877F2; }
-
-        hr { border: 0; border-top: 1px solid #334155; margin: 1.5rem auto; max-width: 800px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7HEAVEN MARKETING BUSINESS</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#06152b;color:#fff}
+a{text-decoration:none;color:inherit}
+.hero{min-height:100vh;background:#06152b url("poster.png") center top/cover no-repeat;position:relative}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,10,30,.08),rgba(0,10,30,.7))}
+.hero-content{position:relative;z-index:2;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;padding:28px 18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 22px;border-radius:30px;font-weight:800;border:2px solid #ffd21c;background:#082b59;box-shadow:0 5px 18px #0008}
+.btn.gold{background:#ffd21c;color:#07172d}
+.products{padding:55px 18px 80px;background:linear-gradient(180deg,#071a36,#031024)}
+.title{text-align:center;font-size:34px;margin:0 0 10px;color:#ffd21c}
+.sub{text-align:center;color:#dce8f5;margin:0 auto 35px;max-width:700px}
+.grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#0b2c58;border:1px solid #ffd21c66;border-radius:18px;padding:25px;box-shadow:0 10px 25px #0006}
+.card h3{margin:0 0 10px;color:#ffd21c;font-size:22px}.card p{line-height:1.5;color:#e8f1fb}
+.card .small{display:inline-block;margin-top:8px;color:#fff;background:#123f77;padding:9px 14px;border-radius:20px}
+.contact{text-align:center;padding:35px 18px;background:#020b19}
+.contact h2{color:#ffd21c}.contact-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.float{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;gap:10px}
+.float a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:25px;font-weight:bold;background:#25D366;box-shadow:0 5px 18px #0008}
+.float a.call{background:#ffd21c;color:#07172d}
+@media(max-width:600px){.title{font-size:28px}.hero{min-height:82vh}.hero-content{min-height:82vh}}
+</style>
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="logo"><i class="fa-solid fa-network-wired"></i> 7Heaven Business</div>
-        <button class="lang-btn" onclick="toggleLanguage()"><i class="fa-solid fa-globe"></i> <span id="lang-label">English</span></button>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1 id="hero-title">حلول الشبكات والإنترنت الفضائي المتقدمة</h1>
-        <p id="hero-desc">نوفر أحدث أجهزة Starlink و Ruijie Reyee و MikroTik لضمان اتصال سريع واستقرار تام لمشروعك.</p>
-        <a href="https://wa.me/211980033007?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%207Heaven%20Business%D9%8F%2C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9" target="_blank" class="btn-cta" id="hero-btn">
-            <i class="fa-brands fa-whatsapp"></i> <span>تواصل معنا عبر واتساب</span>
-        </a>
-    </section>
-
-    <!-- Products Section -->
-    <div class="container">
-        <section id="products">
-            <div class="section-title">
-                <h2 id="sec-title">منتجاتنا المعتمدة</h2>
-                <p id="sec-desc">معدات وأجهزة عالية الكفاءة لتغطية كافة احتياجات الشبكات والشاشات</p>
-            </div>
-
-            <div class="products-grid">
-                
-                <!-- Starlink -->
-                <div class="product-card">
-                    <div>
-                        <img src="starlink-standard-g3.jpg" alt="Starlink Gen 3" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=500'">
-                        <span class="product-tag" id="tag-1">إنترنت فضائي</span>
-                        <h3 class="product-title" id="p1-title">أجهزة Starlink Standard Gen 3</h3>
-                        <p class="product-desc" id="p1-desc">إنترنت فضائي عالي السرعة وتغطية شاملة في أصعب المناطق والمواقع النائية.</p>
-                    </div>
-                    <a href="https://wa.me/211980033007?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%8BB%20%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20Starlink" target="_blank" class="btn-order order-btn">
-                        <i class="fa-brands fa-whatsapp"></i> <span>طلب المنتج</span>
-                    </a>
-                </div>
-
-                <!-- Smart TV -->
-                <div class="product-card">
-                    <div>
-                        <img src="tv.jpg" alt="Smart TV" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500'">
-                        <span class="product-tag" id="tag-2">شاشات ذكية</span>
-                        <h3 class="product-title" id="p2-title">شاشات تلفزيون ذكية Smart TV</h3>
-                        <p class="product-desc" id="p2-desc">أحدث شاشات الـ Smart ودعامات التثبيت الجدارية بأعلى جودة بدقة عالية.</p>
-                    </div>
-                    <a href="https://wa.me/211980033007?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%82%D8%AA%D9%86%D8%A7%D8%A1%20%D8%B4%D8%A7%D8%B4%D8%A9%20%D8%B0%D9%83%D9%8A%D8%A9" target="_blank" class="btn-order order-btn">
-                        <i class="fa-brands fa-whatsapp"></i> <span>طلب المنتج</span>
-                    </a>
-                </div>
-
-                <!-- Ruijie WiFi 6 -->
-                <div class="product-card">
-                    <div>
-                        <img src="ruijie-wifi6.jpg" alt="Ruijie WiFi 6" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=500'">
-                        <span class="product-tag" id="tag-3">WiFi 6</span>
-                        <h3 class="product-title" id="p3-title">نقاط بث Ruijie Reyee WiFi 6</h3>
-                        <p class="product-desc" id="p3-desc">تغطية لاسلكية فائقة السرعة مع دعم كثافة عالية من المستخدمين دون انقطاع.</p>
-                    </div>
-                    <a href="https://wa.me/211980033007?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%8BB%20%D9%86%D9%82%D8%A7%D8%B7%20%D8%A8%D8%AB%20Ruijie" target="_blank" class="btn-order order-btn">
-                        <i class="fa-brands fa-whatsapp"></i> <span>طلب المنتج</span>
-                    </a>
-                </div>
-
-            </div>
-        </section>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="actions">
+      <a class="btn gold" href="#products">VIEW PRODUCTS & DETAILS</a>
+      <a class="btn" href="https://wa.me/19406178262" target="_blank" rel="noopener">WHATSAPP</a>
+      <a class="btn" href="tel:+211921444448">CALL US</a>
     </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <h3 id="footer-head">تابعنا وتواصل معنا / Follow & Contact Us</h3>
-        <p style="color: #94a3b8; font-size: 14px; margin-top: 5px;" id="footer-sub">ابقَ على اطلاع بأحدث أجهزة Starlink، الشبكات، والعروض المنزلية</p>
-        
-        <div class="social-container">
-            <a href="https://wa.me/211980033007" target="_blank" class="social-btn btn-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-            <a href="https://www.tiktok.com/@07zolnas" target="_blank" class="social-btn btn-tt"><i class="fa-brands fa-tiktok"></i> TikTok</a>
-            <a href="https://youtube.com/@userjuba" target="_blank" class="social-btn btn-yt"><i class="fa-brands fa-youtube"></i> YouTube</a>
-            <a href="https://www.facebook.com/share/r/1EzFBVKirN/" target="_blank" class="social-btn btn-fb"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
-        </div>
+<section class="products" id="products">
+  <h1 class="title">OUR PRODUCTS & SERVICES</h1>
+  <p class="sub">Tap any item below to view its details or contact 7HEAVEN MARKETING BUSINESS directly.</p>
+  <div class="grid">
+    <article class="card">
+      <h3>⭐ Starlink</h3>
+      <p>Starlink equipment, installation, setup and high-speed internet solutions.</p>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20Starlink%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </article>
+    <article class="card">
+      <h3>📺 Smart TVs</h3>
+      <p>Smart TV supply guidance, installation and wall mounting services.</p>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20Smart%20TV%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </article>
+    <article class="card">
+      <h3>📡 Satellite TV / Dish</h3>
+      <p>Dish installation, alignment and satellite TV setup for supported services.</p>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20dish%20installation%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </article>
+    <article class="card">
+      <h3>📶 IPTV & BeIN Sports</h3>
+      <p>IPTV and supported sports/TV service setup and installation assistance.</p>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20IPTV%20and%20BeIN%20Sports%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </article>
+    <article class="card">
+      <h3>🔧 Electronic Services</h3>
+      <p>General electronic installation and technical service support.</p>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20electronic%20service%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </article>
+  </div>
+</section>
 
-        <hr>
-        <p style="font-size: 13px; color: #64748b;" id="footer-text">&copy; 2026 7Heaven Business. جميع الحقوق محفوظة / All rights reserved.</p>
-    </footer>
+<section class="contact">
+  <h2>CONTACT 7HEAVEN</h2>
+  <div class="contact-row">
+    <a class="btn gold" href="https://wa.me/19406178262" target="_blank" rel="noopener">WhatsApp: +1 940 617 8262</a>
+    <a class="btn" href="tel:+211921444448">Call: 0921 444 448</a>
+    <a class="btn" href="tel:+211980033007">Call: 0980 033 007</a>
+  </div>
+  <p>Juba, Mallaki, Custom</p>
+</section>
 
-    <!-- JS for Language Switcher -->
-    <script>
-        let currentLang = 'ar';
+<div class="float">
+  <a href="https://wa.me/19406178262" target="_blank" rel="noopener" aria-label="WhatsApp">W</a>
+  <a class="call" href="tel:+211921444448" aria-label="Call">☎</a>
+</div>
 
-        const translations = {
-            ar: {
-                dir: 'rtl',
-                langLabel: 'English',
-                heroTitle: 'حلول الشبكات والإنترنت الفضائي المتقدمة',
-                heroDesc: 'نوفر أحدث أجهزة Starlink و Ruijie Reyee و MikroTik لضمان اتصال سريع واستقرار تام لمشروعك.',
-                heroBtn: '<i class="fa-brands fa-whatsapp"></i> <span>تواصل معنا عبر واتساب</span>',
-                secTitle: 'منتجاتنا المعتمدة',
-                secDesc: 'معدات وأجهزة عالية الكفاءة لتغطية كافة احتياجات الشبكات والشاشات',
-                tag1: 'إنترنت فضائي', p1Title: 'أجهزة Starlink Standard Gen 3', p1Desc: 'إنترنت فضائي عالي السرعة وتغطية شاملة في أصعب المناطق والمواقع النائية.',
-                tag2: 'شاشات ذكية', p2Title: 'شاشات تلفزيون ذكية Smart TV', p2Desc: 'أحدث شاشات الـ Smart ودعامات التثبيت الجدارية بأعلى جودة بدقة عالية.',
-                tag3: 'WiFi 6', p3Title: 'نقاط بث Ruijie Reyee WiFi 6', p3Desc: 'تغطية لاسلكية فائقة السرعة مع دعم كثافة عالية من المستخدمين دون انقطاع.',
-                orderBtn: '<i class="fa-brands fa-whatsapp"></i> <span>طلب المنتج</span>'
-            },
-            en: {
-                dir: 'ltr',
-                langLabel: 'عربي',
-                heroTitle: 'Advanced Networking & Satellite Internet Solutions',
-                heroDesc: 'We provide top-tier Starlink, Ruijie Reyee, and MikroTik equipment to ensure fast and reliable connectivity.',
-                heroBtn: '<i class="fa-brands fa-whatsapp"></i> <span>Contact Us on WhatsApp</span>',
-                secTitle: 'Certified Products',
-                secDesc: 'High-performance hardware covering all enterprise networking and display needs',
-                tag1: 'Satellite Internet', p1Title: 'Starlink Standard Gen 3', p1Desc: 'High-speed satellite internet providing full coverage in remote locations.',
-                tag2: 'Smart TV', p2Title: 'Smart TV Screens', p2Desc: 'Latest Smart TVs with high resolution and wall mounts.',
-                tag3: 'WiFi 6', p3Title: 'Ruijie Reyee WiFi 6 Access Points', p3Desc: 'Ultra-fast wireless coverage designed for high-density user connections.',
-                orderBtn: '<i class="fa-brands fa-whatsapp"></i> <span>Order Product</span>'
-            }
-        };
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'ar' ? 'en' : 'ar';
-            const data = translations[currentLang];
-
-            document.documentElement.dir = data.dir;
-            document.documentElement.lang = currentLang;
-
-            document.getElementById('lang-label').innerText = data.langLabel;
-            document.getElementById('hero-title').innerText = data.heroTitle;
-            document.getElementById('hero-desc').innerText = data.heroDesc;
-            document.getElementById('hero-btn').innerHTML = data.heroBtn;
-            document.getElementById('sec-title').innerText = data.secTitle;
-            document.getElementById('sec-desc').innerText = data.secDesc;
-
-            document.getElementById('tag-1').innerText = data.tag1;
-            document.getElementById('p1-title').innerText = data.p1Title;
-            document.getElementById('p1-desc').innerText = data.p1Desc;
-
-            document.getElementById('tag-2').innerText = data.tag2;
-            document.getElementById('p2-title').innerText = data.p2Title;
-            document.getElementById('p2-desc').innerText = data.p2Desc;
-
-            document.getElementById('tag-3').innerText = data.tag3;
-            document.getElementById('p3-title').innerText = data.p3Title;
-            document.getElementById('p3-desc').innerText = data.p3Desc;
-
-            document.querySelectorAll('.order-btn').forEach(btn => btn.innerHTML = data.orderBtn);
-        }
-    </script>
 </body>
 </html>
