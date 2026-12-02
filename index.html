@@ -5,28 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>7HEAVEN MARKETING BUSINESS</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#06152b;color:#fff}
 a{text-decoration:none;color:inherit}
+
 .hero{min-height:100vh;background:#06152b url("poster.png") center top/cover no-repeat;position:relative}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,10,30,.08),rgba(0,10,30,.7))}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,10,30,.08),rgba(0,10,30,.72))}
 .hero-content{position:relative;z-index:2;min-height:100vh;display:flex;align-items:flex-end;justify-content:center;padding:28px 18px}
 .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{padding:14px 22px;border-radius:30px;font-weight:800;border:2px solid #ffd21c;background:#082b59;box-shadow:0 5px 18px #0008}
+.btn{padding:14px 22px;border-radius:30px;font-weight:800;border:2px solid #ffd21c;background:#082b59;box-shadow:0 5px 18px #0008;cursor:pointer}
 .btn.gold{background:#ffd21c;color:#07172d}
+
 .products{padding:55px 18px 80px;background:linear-gradient(180deg,#071a36,#031024)}
 .title{text-align:center;font-size:34px;margin:0 0 10px;color:#ffd21c}
-.sub{text-align:center;color:#dce8f5;margin:0 auto 35px;max-width:700px}
-.grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#0b2c58;border:1px solid #ffd21c66;border-radius:18px;padding:25px;box-shadow:0 10px 25px #0006}
-.card h3{margin:0 0 10px;color:#ffd21c;font-size:22px}.card p{line-height:1.5;color:#e8f1fb}
-.card .small{display:inline-block;margin-top:8px;color:#fff;background:#123f77;padding:9px 14px;border-radius:20px}
-.contact{text-align:center;padding:35px 18px;background:#020b19}
-.contact h2{color:#ffd21c}.contact-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sub{text-align:center;color:#dce8f5;margin:0 auto 24px;max-width:740px;line-height:1.5}
+
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.filter-btn{padding:10px 18px;border-radius:25px;border:1px solid #ffd21c88;background:#082b59;color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.filter-btn.active,.filter-btn:hover{background:#ffd21c;color:#07172d;border-color:#ffd21c}
+
+.grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#0b2c58;border:1px solid #ffd21c66;border-radius:18px;padding:22px;box-shadow:0 10px 25px #0006;display:flex;flex-direction:column;justify-content:space-between}
+.card.hidden{display:none}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;color:#ffd21c;background:#061a36;border:1px solid #ffd21c44;padding:4px 10px;border-radius:12px;margin-bottom:10px;width:fit-content}
+.card h3{margin:0 0 8px;color:#ffd21c;font-size:20px}
+.price{font-size:20px;font-weight:800;color:#fff;margin:4px 0 10px}
+.card p{line-height:1.5;color:#e8f1fb;margin:0 0 14px;font-size:14px}
+.card .small{display:inline-block;text-align:center;color:#fff;background:#123f77;border:1px solid #ffd21c55;padding:10px 14px;border-radius:20px;font-weight:700;font-size:13px}
+.card .small:hover{background:#ffd21c;color:#07172d}
+
+.contact{text-align:center;padding:38px 18px;background:#020b19}
+.contact h2{color:#ffd21c;margin-top:0}
+.contact-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.contact p{color:#dce8f5;margin:8px 0 0}
+
 .float{position:fixed;right:18px;bottom:18px;z-index:10;display:flex;gap:10px}
-.float a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:25px;font-weight:bold;background:#25D366;box-shadow:0 5px 18px #0008}
+.float a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:bold;background:#25D366;box-shadow:0 5px 18px #0008}
 .float a.call{background:#ffd21c;color:#07172d}
-@media(max-width:600px){.title{font-size:28px}.hero{min-height:82vh}.hero-content{min-height:82vh}}
+
+@media(max-width:600px){
+  .title{font-size:28px}
+  .hero{min-height:82vh}
+  .hero-content{min-height:82vh}
+}
 </style>
 </head>
 <body>
@@ -34,7 +56,7 @@ a{text-decoration:none;color:inherit}
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="actions">
-      <a class="btn gold" href="#products">VIEW PRODUCTS & DETAILS</a>
+      <a class="btn gold" href="#products">VIEW PRODUCTS & PRICES</a>
       <a class="btn" href="https://wa.me/19406178262" target="_blank" rel="noopener">WHATSAPP</a>
       <a class="btn" href="tel:+211921444448">CALL US</a>
     </div>
@@ -43,32 +65,167 @@ a{text-decoration:none;color:inherit}
 
 <section class="products" id="products">
   <h1 class="title">OUR PRODUCTS & SERVICES</h1>
-  <p class="sub">Tap any item below to view its details or contact 7HEAVEN MARKETING BUSINESS directly.</p>
+  <p class="sub">Browse our internet & networking gear, Hisense TVs, wall mounts, and installation services. Tap any item to order or ask via WhatsApp.</p>
+
+  <div class="filters" role="tablist" aria-label="Product categories">
+    <button class="filter-btn active" data-filter="all" type="button">All Items</button>
+    <button class="filter-btn" data-filter="internet" type="button">Internet & Networking</button>
+    <button class="filter-btn" data-filter="tv" type="button">Hisense TVs & Mounts</button>
+    <button class="filter-btn" data-filter="install" type="button">Installation Services</button>
+  </div>
+
   <div class="grid">
-    <article class="card">
-      <h3>⭐ Starlink</h3>
-      <p>Starlink equipment, installation, setup and high-speed internet solutions.</p>
-      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20Starlink%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+    <!-- INTERNET & NETWORKING -->
+    <article class="card" data-category="internet">
+      <div>
+        <span class="tag">INTERNET</span>
+        <h3>⭐ Starlink Mini ($400 Option)</h3>
+        <div class="price">$400</div>
+        <p>Compact portable Starlink Mini kit for high-speed internet on the go.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20to%20order%20Starlink%20Mini%20(%24400)" target="_blank" rel="noopener">Order on WhatsApp</a>
     </article>
-    <article class="card">
-      <h3>📺 Smart TVs</h3>
-      <p>Smart TV supply guidance, installation and wall mounting services.</p>
-      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20Smart%20TV%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+
+    <article class="card" data-category="internet">
+      <div>
+        <span class="tag">INTERNET</span>
+        <h3>⭐ Starlink Mini ($600 Option)</h3>
+        <div class="price">$600</div>
+        <p>Starlink Mini package option. Contact us for full package & setup details.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20to%20order%20Starlink%20Mini%20(%24600)" target="_blank" rel="noopener">Order on WhatsApp</a>
     </article>
-    <article class="card">
-      <h3>📡 Satellite TV / Dish</h3>
-      <p>Dish installation, alignment and satellite TV setup for supported services.</p>
-      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20dish%20installation%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+
+    <article class="card" data-category="internet">
+      <div>
+        <span class="tag">INTERNET</span>
+        <h3>🛰️ Starlink Standard Gen 3</h3>
+        <div class="price">Inquire Price</div>
+        <p>Starlink Standard G3 hardware, setup, and high-speed internet solutions.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20Starlink%20Standard%20Gen%203%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
     </article>
-    <article class="card">
-      <h3>📶 IPTV & BeIN Sports</h3>
-      <p>IPTV and supported sports/TV service setup and installation assistance.</p>
-      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20IPTV%20and%20BeIN%20Sports%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+
+    <article class="card" data-category="internet">
+      <div>
+        <span class="tag">NETWORKING</span>
+        <h3>🔌 Cable Roll (305 Meter)</h3>
+        <div class="price">$110</div>
+        <p>Full 305-meter network cable roll for structured cabling and installations.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20Cable%20Roll%20305m%20(%24110)" target="_blank" rel="noopener">Order on WhatsApp</a>
     </article>
-    <article class="card">
-      <h3>🔧 Electronic Services</h3>
-      <p>General electronic installation and technical service support.</p>
-      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20electronic%20service%20details" target="_blank" rel="noopener">Ask on WhatsApp</a>
+
+    <article class="card" data-category="internet">
+      <div>
+        <span class="tag">NETWORKING</span>
+        <h3>📡 Ruijie 6262G</h3>
+        <div class="price">$250</div>
+        <p>Reliable networking hardware for stable distribution and coverage.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20Ruijie%206262G%20(%24250)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <article class="card" data-category="internet">
+      <div>
+        <span class="tag">NETWORKING</span>
+        <h3>⚡ Switch PoE</h3>
+        <div class="price">$60</div>
+        <p>Power over Ethernet (PoE) switch for powering network devices cleanly.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20Switch%20PoE%20(%2460)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <article class="card" data-category="internet">
+      <div>
+        <span class="tag">BY ORDER • 14 DAYS</span>
+        <h3>📶 Wavlink AC3000</h3>
+        <div class="price">$150</div>
+        <p>By ordering — 14 days delivery from China.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20to%20order%20Wavlink%20AC3000%20(%24150%2C%2014%20days%20delivery)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <article class="card" data-category="internet">
+      <div>
+        <span class="tag">NETWORKING</span>
+        <h3>🌐 MikroTik RB951</h3>
+        <div class="price">$150</div>
+        <p>MikroTik RB951 router for advanced routing and network management.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20MikroTik%20RB951%20(%24150)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <article class="card" data-category="internet">
+      <div>
+        <span class="tag">NETWORKING</span>
+        <h3>🌐 MikroTik L009</h3>
+        <div class="price">$250</div>
+        <p>MikroTik L009 high-performance router for homes, offices, and hotspots.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20MikroTik%20L009%20(%24250)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <!-- HISENSE TVs & WALL MOUNT -->
+    <article class="card" data-category="tv">
+      <div>
+        <span class="tag">HOME ITEMS</span>
+        <h3>📺 Hisense TV 43"</h3>
+        <div class="price">$350</div>
+        <p>Hisense 43-inch Smart TV for bedrooms, offices, and living spaces.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20Hisense%20TV%2043%22%20(%24350)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <article class="card" data-category="tv">
+      <div>
+        <span class="tag">HOME ITEMS</span>
+        <h3>📺 Hisense TV 55"</h3>
+        <div class="price">$550</div>
+        <p>Hisense 55-inch Smart TV with crisp picture quality for home entertainment.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20Hisense%20TV%2055%22%20(%24550)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <article class="card" data-category="tv">
+      <div>
+        <span class="tag">HOME ITEMS</span>
+        <h3>📺 Hisense TV 65"</h3>
+        <div class="price">$650</div>
+        <p>Hisense 65-inch large screen TV for living rooms and lounges.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20Hisense%20TV%2065%22%20(%24650)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <article class="card" data-category="tv">
+      <div>
+        <span class="tag">HOME ITEMS</span>
+        <h3>📺 Hisense TV 75"</h3>
+        <div class="price">$1,300</div>
+        <p>Hisense 75-inch cinema-size TV for halls, lounges, and premium setups.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20Hisense%20TV%2075%22%20(%241%2C300)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <article class="card" data-category="tv">
+      <div>
+        <span class="tag">HOME ITEMS</span>
+        <h3>🔩 TV Wall Mount</h3>
+        <div class="price">$50</div>
+        <p>Sturdy wall bracket for secure TV mounting on walls.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20want%20TV%20Wall%20Mount%20(%2450)" target="_blank" rel="noopener">Order on WhatsApp</a>
+    </article>
+
+    <!-- INSTALLATION SERVICES -->
+    <article class="card" data-category="install">
+      <div>
+        <span class="tag">INSTALLATION</span>
+        <h3>🔧 TV, Dish, DSTV & BeIN Setup</h3>
+        <div class="price">$20 – $50</div>
+        <p>Installation starting from $20 to $50 for TVs, Satellite Dish, DSTV, BeIN & more.</p>
+      </div>
+      <a class="small" href="https://wa.me/19406178262?text=Hello%207HEAVEN%2C%20I%20need%20installation%20service%20(%2420-%2450)" target="_blank" rel="noopener">Book on WhatsApp</a>
     </article>
   </div>
 </section>
@@ -87,6 +244,26 @@ a{text-decoration:none;color:inherit}
   <a href="https://wa.me/19406178262" target="_blank" rel="noopener" aria-label="WhatsApp">W</a>
   <a class="call" href="tel:+211921444448" aria-label="Call">☎</a>
 </div>
+
+<script>
+const buttons = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.card');
+
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    cards.forEach(card => {
+      if (filter === 'all' || card.dataset.category === filter) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+</script>
 
 </body>
 </html>
